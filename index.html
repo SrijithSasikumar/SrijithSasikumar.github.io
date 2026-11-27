@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Srijith Sasikumar, PhD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, confident academic homepage; precise like a methods section, warm like a lab talk.
+   IDEA: a journal figure panel — variants propagating through a molecular network to phenotype.
+   PICTURE: a layered network-propagation figure (variant → network → pathway → phenotype) in the home band.
+   COLOUR and TYPE: deep lagoon teal field, white paper, coral accent for the "signal"; Schibsted Grotesk + Source Serif 4.
+   LAYOUT: sticky name bar with hash-routed pages; full-bleed teal hero, then white reading pages up to 1120px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1716);--ink:light-dark(#121a1a,#e8f0ee);--mute:light-dark(#566463,#9fb2af);
+--line:light-dark(#dde6e4,#22302f);--teal:light-dark(#0d5c57,#0f4a46);--teal2:light-dark(#e6f2f0,#132321);
+--coral:light-dark(#e8553a,#ff7a5c);--card:light-dark(#f6faf9,#111f1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,nav,.sans,.btn,.tag,.yr{font-family:"Schibsted Grotesk",system-ui,sans-serif}
+h1,h2,h3{text-wrap:balance;line-height:1.08;margin:0}
+a{color:inherit;text-decoration-color:var(--coral);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;min-height:64px;padding-block:8px}
+.brand{font:800 19px/1 "Schibsted Grotesk",sans-serif;text-decoration:none;margin-inline-end:auto}
+.brand span{color:var(--coral)}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{font-size:15px;font-weight:500;text-decoration:none;padding:10px 12px;border-radius:999px;color:var(--mute)}
+nav a:hover{color:var(--ink)}nav a[aria-current=page]{background:var(--teal);color:#fff}
+.page{display:none}.page.on{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.page.on{animation:none}}
+/* hero */
+.hero{background:var(--teal);color:#f2fbf9}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(36px,5vw,72px)}
+.hero h1{font-size:clamp(38px,5.4vw,60px);font-weight:800;letter-spacing:-.02em}
+.hero .role{font:500 18px/1.4 "Schibsted Grotesk",sans-serif;margin:14px 0 18px;color:#bfe3dd}
+.hero p{max-width:34em;margin:0 0 22px;color:#e2f3f0}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;border:1.5px solid #ffffff55;color:#fff}
+.btn.solid{background:var(--coral);border-color:var(--coral)}
+.btn:hover{border-color:#fff}
+.figbox{background:#ffffff10;border:1px solid #ffffff22;border-radius:18px;padding:14px}
+.figbox svg{display:block;width:100%;height:auto}
+.figcap{font:500 13px/1.4 "Schibsted Grotesk",sans-serif;color:#bfe3dd;margin:10px 4px 2px}
+/* sections */
+.band{padding-block:clamp(32px,4.5vw,64px)}
+.band+.band{border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,3.6vw,42px);font-weight:800;letter-spacing:-.015em;margin-bottom:10px}
+.lede{color:var(--mute);max-width:40em;margin:0 0 28px}
+h3{font-size:21px;font-weight:700;margin-bottom:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.ico{width:44px;height:44px;margin-bottom:14px}
+.news li{margin-bottom:12px}.news{padding-left:1.1em;margin:0}
+.yr{font-weight:700;color:var(--coral);font-size:14px;white-space:nowrap}
+/* lists */
+.list{list-style:none;padding:0;margin:0}
+.item{display:grid;grid-template-columns:88px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.item:last-child{border-bottom:1px solid var(--line)}
+.item h3{font-size:19px}
+.item .meta{color:var(--mute);font-size:16px;margin:4px 0 8px}
+.item .meta b{color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--teal2);color:var(--teal);text-decoration:none}
+:root[data-theme=dark] .tag{color:#9fe0d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag{color:#9fe0d6}}
+.tag.hot{background:var(--coral);color:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{font:600 15px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.me{font-weight:600;text-decoration:underline;text-decoration-color:var(--coral)}
+/* awards gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.ph{aspect-ratio:4/3;border-radius:14px;overflow:hidden;position:relative;background:var(--teal)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;font:600 14px/1.3 "Schibsted Grotesk",sans-serif;color:#fff;background:linear-gradient(transparent,#000a)}
+.head{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid #ffffff;box-shadow:0 10px 30px #0004;margin-bottom:18px;display:block}
+.ph{cursor:zoom-in}.ph.wide{grid-column:span 2;aspect-ratio:auto}
+.inline-fig{margin:16px 0 4px;max-width:520px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.inline-fig img{width:100%;display:block}
+.photo-band img{width:100%;border-radius:16px;display:block}
+#lb{position:fixed;inset:0;z-index:20;background:#000d;display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:86vh;border-radius:10px}
+#lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font:600 15px "Schibsted Grotesk",sans-serif;margin:0}
+.note{font:500 13px/1.4 "Schibsted Grotesk",sans-serif;color:var(--mute);margin-top:10px}
+/* cv */
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:22px}
+.tl .row{position:relative;padding-bottom:22px}
+.tl .row::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.tl .row p{margin:4px 0 0;color:var(--mute);font-size:16px}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+footer{background:var(--teal);color:#cfe9e4;font:500 15px/1.5 "Schibsted Grotesk",sans-serif}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;padding-block:28px}
+footer a{color:#fff}
+@media(max-width:860px){.grid3,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ph.wide{grid-column:auto}.hero .wrap{grid-template-columns:minmax(0,1fr)}.grid3,.grid2,.gallery{grid-template-columns:minmax(0,1fr)}
+.item{grid-template-columns:minmax(0,1fr);gap:4px}nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#home">Srijith Sasikumar<span>.</span></a>
+  <nav id="nav">
+    <a href="#home">Home</a><a href="#research">Research</a><a href="#publications">Publications</a>
+    <a href="#talks">Talks</a><a href="#awards">Awards</a><a href="#cv">CV</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="page" id="p-home">
+  <div class="hero"><div class="wrap">
+    <div>
+      <img class="head" src="img/headshot.jpg" alt="Srijith Sasikumar">
+      <h1>Srijith Sasikumar, PhD</h1>
+      <div class="role">Postdoctoral Researcher · EMBL-EBI · Cambridge, UK</div>
+      <p>I'm a systems biologist building mechanistic, data-driven models of how genetic variation propagates through molecular networks to shape cellular phenotypes. At EMBL-EBI I construct digital twins of rare genetic and autoimmune disorders, integrating single-cell and bulk multi-omics with network modelling.</p>
+      <div class="btns">
+        <a class="btn solid" href="#publications">Publications</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=YdvY1EYAAAAJ&hl=en">Google Scholar</a>
+        <a class="btn" href="https://orcid.org/0009-0001-9244-4359">ORCID</a>
+      </div>
+    </div>
+    <figure class="figbox" style="margin:0">
+      <svg viewBox="0 0 560 380" role="img" aria-label="Diagram: genetic variants propagate through a protein network into pathways and a phenotype">
+        <defs>
+          <radialGradient id="g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9fd8cf"/></radialGradient>
+          <radialGradient id="c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffc2b4"/><stop offset="1" stop-color="#e8553a"/></radialGradient>
+        </defs>
+        <g id="edges" fill="none" stroke-linecap="round"></g>
+        <g id="nodes"></g>
+        <g font-family="Schibsted Grotesk,sans-serif" font-size="14" font-weight="600" fill="#cdeee8" text-anchor="middle">
+          <text x="60" y="366">Variants</text><text x="200" y="366">Network</text>
+          <text x="350" y="366">Pathways</text><text x="490" y="366">Phenotype</text>
+        </g>
+      </svg>
+      <figcaption class="figcap">Variant-to-function: signal from genetic variants (coral) propagating through a molecular network.</figcaption>
+    </figure>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>What I work on</h2>
+    <p class="lede">Three threads connect my work, from yeast genetics to patient cohorts.</p>
+    <div class="grid3">
+      <div class="card"><svg class="ico" viewBox="0 0 44 44"><circle cx="12" cy="22" r="6" fill="var(--coral)"/><circle cx="32" cy="12" r="5" fill="var(--teal)"/><circle cx="32" cy="32" r="5" fill="var(--teal)"/><path d="M17 20 27 13M17 24 27 31" stroke="var(--ink)" stroke-width="2"/></svg>
+        <h3>Variant-to-function</h3><p>How combinations of genetic variants rewire molecular networks and unlock latent pathways.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 44 44"><rect x="6" y="8" width="32" height="6" rx="3" fill="var(--teal)"/><rect x="6" y="19" width="24" height="6" rx="3" fill="var(--coral)"/><rect x="6" y="30" width="28" height="6" rx="3" fill="var(--teal)" opacity=".6"/></svg>
+        <h3>Multi-omics integration</h3><p>Temporal transcriptomics, proteomics and metabolomics, single-cell and bulk, joined through network propagation.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 44 44"><circle cx="22" cy="22" r="14" fill="none" stroke="var(--teal)" stroke-width="3"/><circle cx="22" cy="22" r="6" fill="var(--coral)"/><path d="M22 4v6M22 34v6M4 22h6M34 22h6" stroke="var(--ink)" stroke-width="2"/></svg>
+        <h3>Digital twins of disease</h3><p>Mechanistic models for rare and autoimmune disease that support diagnosis, stratification and therapeutic hypotheses.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap grid2">
+    <div>
+      <h2>News</h2>
+      <ul class="news">
+        <li><span class="yr">2026</span> · Awarded Best PhD Thesis in Biotechnology at IIT Madras' 63rd Convocation.</li>
+        <li><span class="yr">2026</span> · Chennai Metro urban microbiome study published in <i>mSphere</i> — <a href="https://theprint.in/health/chennai-metros-microbial-map-what-indias-1st-public-transport-study-by-iit-madras-found-why-it-matters/3086425/">covered by ThePrint</a>.</li>
+        <li><span class="yr">2026</span> · Preprint on multi-omics stratification of thrombotic primary antiphospholipid syndrome posted on medRxiv; under review at <i>Arthritis &amp; Rheumatology</i>.</li>
+        <li><span class="yr">2025</span> · Joined EMBL-EBI as a postdoctoral researcher, working with Open Targets on digital twins of rare disease.</li>
+        <li><span class="yr">2025</span> · <i>Nature Communications</i> paper on how interacting variants activate latent metabolic pathways in yeast — <a href="https://eastmojo.com/free-digest/2025/09/01/study-shows-gene-interactions-may-unlock-hidden-pathways-linked-to-disease/">covered in the press</a>.</li>
+        <li><span class="yr">2025</span> · Received the Keshav Ranganathan Award for Excellence in Research, IIT Madras.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Get in touch</h3>
+      <p style="margin-bottom:14px">I'm open to collaborations on rare-disease genetics, multi-omics and mechanistic modelling.</p>
+      <p class="sans" style="color:var(--ink)"><b>Email</b> · sasikumar@ebi.ac.uk<br><b>Based at</b> · EMBL-EBI, Wellcome Genome Campus, Hinxton, UK</p>
+      <div class="tags" style="margin-top:14px">
+        <a class="tag" href="mailto:sasikumar@ebi.ac.uk">Email</a>
+        <a class="tag" href="https://scholar.google.com/citations?user=YdvY1EYAAAAJ&hl=en">Scholar</a>
+        <a class="tag" href="https://orcid.org/0009-0001-9244-4359">ORCID</a>
+        <a class="tag" href="https://www.ebi.ac.uk/research/petsalaki">Petsalaki group</a>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- RESEARCH -->
+<section class="page" id="p-research"><div class="band"><div class="wrap">
+  <h2>Research</h2>
+  <p class="lede">My long-term goal is predictive variant-to-function models that improve diagnosis, patient stratification and therapeutic hypothesis generation.</p>
+  <ul class="list">
+    <li class="item"><span class="yr">2025–now</span><div>
+      <h3>Digital twins for rare genetic disease</h3>
+      <p class="meta">EMBL-EBI · with Open Targets (E. Petsalaki, E. McDonagh, R. Sheriff)</p>
+      <p>Network-based mechanism localisation across roughly 7,800 Genomics England rare-disease probands, turning lists of candidate variants into testable cellular mechanisms.</p>
+      <div class="tags"><span class="tag">Rare disease</span><span class="tag">Network propagation</span><span class="tag">Genomics England</span></div></div></li>
+    <li class="item"><span class="yr">2025–now</span><div>
+      <h3>Single-cell signalling in interstitial lung disease</h3>
+      <p class="meta">EMBL-EBI</p>
+      <p>Single-cell metabolic and signalling models that resolve how cell types communicate and fail in fibrotic lung disease.</p>
+      <div class="tags"><span class="tag">Single-cell</span><span class="tag">Cell–cell signalling</span><span class="tag">Metabolic modelling</span></div></div></li>
+    <li class="item"><span class="yr">2025–now</span><div>
+      <h3>Stratifying antiphospholipid syndrome</h3>
+      <p class="meta">EMBL-EBI · with the University of Athens (M. G. Tektonidou)</p>
+      <p>Multi-omics and network propagation reveal latent innate immune programmes that separate high-risk thrombotic primary APS.</p>
+      <div class="tags"><span class="tag">Autoimmunity</span><span class="tag">Proteomics</span><span class="tag">Patient stratification</span></div></div></li>
+    <li class="item"><span class="yr">2019–2025</span><div>
+      <h3>Genetic interactions and latent metabolism in yeast</h3>
+      <p class="meta">IIT Madras · Systems Genetics Lab (H. Sinha) · with DTU Biosustain (S. Sudarsan)</p>
+      <p>Combined temporal multi-omics, genome-scale metabolic modelling and wet-lab validation (gene deletion, respirometry) to show that interacting SNPs in <i>MKT1</i> and <i>TAO3</i> activate arginine biosynthesis and suppress ribosome biogenesis during sporulation.</p>
+      <figure class="inline-fig"><img src="img/genetic-switches.jpg" alt="Schematic: when MKT1 and TAO3 variants are both present, a latent pathway switches on and sporulation is high"></figure>
+      <div class="tags"><span class="tag">Epistasis</span><span class="tag">GEM</span><span class="tag">Temporal multi-omics</span></div></div></li>
+  </ul>
+</div></div></section>
+
+<!-- PUBLICATIONS -->
+<section class="page" id="p-publications"><div class="band"><div class="wrap">
+  <h2>Publications</h2>
+  <p class="lede">Full and up-to-date list on <a href="https://scholar.google.com/citations?user=YdvY1EYAAAAJ&hl=en">Google Scholar</a>.</p>
+  <div class="filters" id="pf">
+    <button aria-pressed="true" data-f="all">All</button>
+    <button aria-pressed="false" data-f="peer">Peer-reviewed</button>
+    <button aria-pressed="false" data-f="pre">Preprints</button>
+  </div>
+  <ul class="list" id="pubs"></ul>
+</div></div></section>
+
+<!-- TALKS -->
+<section class="page" id="p-talks"><div class="band"><div class="wrap">
+  <h2>Talks &amp; posters</h2>
+  <p class="lede">Conference presentations, invited talks and poster sessions.</p>
+  <ul class="list">
+    <li class="item"><span class="yr">2025</span><div><h3>WSAI Research Showcase</h3><p class="meta">IIT Madras, Chennai · Poster</p><div class="tags"><span class="tag hot">Best Poster, 1st prize</span></div></div></li>
+    <li class="item"><span class="yr">2024</span><div><h3>WSAI Research Showcase</h3><p class="meta">IIT Madras, Chennai · Poster</p><div class="tags"><span class="tag hot">Best Poster, 3rd prize</span></div></div></li>
+    <li class="item"><span class="yr">2023</span><div><h3>ISMB/ECCB 2023</h3><p class="meta">Lyon, France · Attended with an international travel grant</p></div></li>
+  </ul>
+  <figure class="photo-band" style="margin:30px 0 0"><img src="img/embl-workshop.jpg" alt="Group photo of EMBL-EBI and EMBL Barcelona researchers outdoors"><figcaption class="note">EMBL-EBI × EMBL Barcelona exchange on bridging experimental and computational research, 2026.</figcaption></figure>
+</div></div></section>
+
+<!-- AWARDS -->
+<section class="page" id="p-awards"><div class="band"><div class="wrap">
+  <h2>Honours &amp; awards</h2>
+  <p class="lede">Recognition for research across my PhD and undergraduate years.</p>
+  <ul class="list">
+    <li class="item"><span class="yr">2026</span><div><h3>Best PhD Thesis in Biotechnology</h3><p class="meta">IIT Madras · Conferred at the 63rd Convocation</p></div></li>
+    <li class="item"><span class="yr">2025</span><div><h3>Keshav Ranganathan Award for Excellence in Research</h3><p class="meta">IIT Madras · Best research work across departments in the 2025 cycle</p></div></li>
+    <li class="item"><span class="yr">2025</span><div><h3>Best Poster Award, 1st prize</h3><p class="meta">WSAI Showcase, IIT Madras</p></div></li>
+    <li class="item"><span class="yr">2024</span><div><h3>Best Poster Award, 3rd prize</h3><p class="meta">WSAI Showcase, IIT Madras</p></div></li>
+    <li class="item"><span class="yr">2023</span><div><h3>International Travel Grant</h3><p class="meta">ISMB/ECCB, Lyon</p></div></li>
+    <li class="item"><span class="yr">2019</span><div><h3>Gold Medal</h3><p class="meta">PSG College of Technology · First rank in the Biotechnology programme</p></div></li>
+  </ul>
+  <div class="gallery" id="gal"></div>
+</div></div></section>
+
+<!-- CV -->
+<section class="page" id="p-cv"><div class="band"><div class="wrap grid2" style="align-items:start">
+  <div>
+    <h2>Curriculum vitae</h2>
+    <p class="lede" style="margin-bottom:22px">Appointments and education.</p>
+    <div class="tl">
+      <div class="row"><span class="yr">2025–present</span><h3>Postdoctoral Researcher, EMBL-EBI</h3><p>Cambridge, UK · Digital twins of rare disease with Open Targets</p></div>
+      <div class="row"><span class="yr">2023</span><h3>Guest PhD Student, DTU Biosustain</h3><p>Denmark · Host: Dr Suresh Sudarsan</p></div>
+      <div class="row"><span class="yr">2019–2025</span><h3>MS &amp; PhD, Biotechnology, IIT Madras</h3><p>CGPA 9.36/10 · Supervisor: Prof. Himanshu Sinha · Thesis on genetic interaction mechanisms and metabolic pathway modulation during yeast sporulation</p></div>
+      <div class="row"><span class="yr">Earlier</span><h3>Research Intern, CSIR-IGIB</h3><p>India · Computational genomics of human disease variation</p></div>
+      <div class="row"><span class="yr">2015–2019</span><h3>B.Tech, Biotechnology, PSG College of Technology</h3><p>CGPA 9.37/10 · Gold Medal, first rank</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Core expertise</h3>
+    <div class="skills" style="margin:12px 0 22px">
+      <span class="tag">Systems biology</span><span class="tag">Computational genomics</span><span class="tag">Precision medicine</span>
+      <span class="tag">Variant-to-function</span><span class="tag">Single-cell multi-omics</span><span class="tag">Bulk multi-omics</span>
+      <span class="tag">Network propagation</span><span class="tag">Genome-scale metabolic modelling</span><span class="tag">Digital twins</span>
+      <span class="tag">Patient stratification</span><span class="tag">Experimental validation</span>
+    </div>
+    <h3>Profiles</h3>
+    <p style="margin-top:8px"><a href="https://scholar.google.com/citations?user=YdvY1EYAAAAJ&hl=en">Google Scholar</a> · <a href="https://orcid.org/0009-0001-9244-4359">ORCID 0009-0001-9244-4359</a> · <a href="https://wsai.iitm.ac.in/people/srijith-sasikumar">IIT Madras WSAI profile</a></p>
+  </div>
+</div></div></section>
+</main>
+
+<div id="lb" role="dialog" aria-label="Photo"><img alt=""><p></p></div>
+<footer><div class="wrap">
+  <span>© 2026 Srijith Sasikumar · EMBL-EBI, Wellcome Genome Campus</span>
+  <span>sasikumar@ebi.ac.uk · <a href="https://orcid.org/0009-0001-9244-4359">ORCID</a> · <a href="https://scholar.google.com/citations?user=YdvY1EYAAAAJ&hl=en">Scholar</a></span>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ME='Sasikumar S';
+const pubs=[
+ {t:'Multi-omics and network propagation reveal latent innate immune programmes stratifying high-risk thrombotic primary antiphospholipid syndrome',a:'Sasikumar S, Baltsiotis M, Verrou K-M, Rouni G, Sfikakis PP, Samiotaki M, Petsalaki E, Tektonidou MG',v:'medRxiv',y:2026,doi:'10.64898/2026.06.26.26356680',k:'pre',s:'Under review at Arthritis & Rheumatology'},
+ {t:'Interaction of genetic variants activates latent metabolic pathways in yeast',a:'Sasikumar S, Parkins S, Sudarsan S, Sinha H',v:'Nature Communications 16:8014',y:2025,doi:'10.1038/s41467-025-63306-4',k:'peer',press:'https://eastmojo.com/free-digest/2025/09/01/study-shows-gene-interactions-may-unlock-hidden-pathways-linked-to-disease/'},
+ {t:'Genome-scale metabolic modeling identifies reactions mediated by SNP-SNP interactions associated with yeast sporulation',a:'Sasikumar S, Kumar P, Bhatt N, Sinha H',v:'npj Systems Biology and Applications',y:2025,doi:'10.1038/s41540-025-00503-3',k:'peer'},
+ {t:'Microbial communities on station and train surfaces in Chennai Metro: insights into urban transit microbiome',a:'Singh VY, Gadekar VP, Sasikumar S, Lokshanan RMR, Senthamizhan V, Prithiviraj B, Sinha H, Raman K',v:'mSphere',y:2026,doi:'10.1128/msphere.00433-26',k:'peer',press:'https://www.thenewsminute.com/tamil-nadu/an-iit-study-unravels-what-lives-on-chennai-metros-handrails-and-ticket-machines'}
+];
+const pl=document.getElementById('pubs');
+const renderPubs=f=>{pl.innerHTML=pubs.filter(p=>f==='all'||p.k===f).map(p=>`<li class="item"><span class="yr">${p.y}</span><div>
+<h3><a href="https://doi.org/${esc(p.doi)}">${esc(p.t)}</a></h3>
+<p class="meta">${esc(p.a).replace(ME,`<span class="me">${ME}</span>`)} · <b><i>${esc(p.v)}</i></b></p>
+<div class="tags"><a class="tag" href="https://doi.org/${esc(p.doi)}">DOI</a>${p.k==='pre'?'<span class="tag">Preprint</span>':''}${p.s?`<span class="tag">${esc(p.s)}</span>`:''}${p.press?`<a class="tag hot" href="${esc(p.press)}">In the press</a>`:''}</div></div></li>`).join('')};
+renderPubs('all');
+document.getElementById('pf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#pf button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPubs(b.dataset.f)});
+
+/* gallery: put photos as data URIs or file paths in src */
+const photos=[
+ {cap:'Receiving the PhD degree · 63rd Convocation, IIT Madras',src:'img/convocation-stage.jpg',wide:1},
+ {cap:'Outstanding PhD Thesis · Department of Biotechnology',src:'img/thesis-award-slide.jpg'},
+ {cap:'Best PhD Thesis award · Department of Biotechnology, 2026',src:'img/convocation-dept.jpg'},
+ {cap:'Convocation day with mentors',src:'img/convocation-colleagues.jpg'},
+ {cap:'Keshav Ranganathan Award for Excellence in Research',src:'img/keshav-award.jpg'},
+ {cap:'Research Award ceremony · IIT Madras',src:'img/keshav-award-stage.jpg'}
+];
+const art=i=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#0d5c57"/>
+<circle cx="${120+i*80}" cy="110" r="70" fill="#ffffff14"/><circle cx="${300-i*60}" cy="190" r="110" fill="#ffffff0d"/>
+<g transform="translate(200 120)"><circle r="34" fill="#e8553a"/><circle r="22" fill="none" stroke="#fff" stroke-width="3"/><path d="M-16 30 -24 70 0 58 24 70 16 30" fill="#ffb3a3"/></g></svg>`;
+document.getElementById('gal').innerHTML=photos.map((p,i)=>`<figure class="ph${p.wide?' wide':''}" style="margin:0" tabindex="0" data-src="${esc(p.src)}" data-cap="${esc(p.cap)}">${p.src?`<img src="${esc(p.src)}" alt="${esc(p.cap)}">`:art(i)}<figcaption>${esc(p.cap)}</figcaption></figure>`).join('');
+
+/* lightbox */
+const lb=document.getElementById('lb');
+const openLb=f=>{if(!f||!f.dataset.src)return;lb.querySelector('img').src=f.dataset.src;lb.querySelector('p').textContent=f.dataset.cap;lb.classList.add('on')};
+document.addEventListener('click',e=>{const f=e.target.closest('.ph');if(f)openLb(f);else if(e.target.closest('#lb'))lb.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on');if(e.key==='Enter'&&e.target.classList?.contains('ph'))openLb(e.target)});
+/* hero network */
+const cols=[[60,[90,170,250]],[200,[60,130,200,270,320]],[350,[100,185,270]],[490,[185]]];
+const N=[];cols.forEach(([x,ys],c)=>ys.forEach(y=>N.push({x,y,c})));
+const hot=new Set([1,4,5,9,11]);
+const E=[[0,3],[1,4],[1,5],[2,6],[2,7],[0,4],[3,8],[4,9],[5,9],[5,10],[6,10],[7,10],[4,8],[8,11],[9,11],[10,11],[3,4],[6,7]];
+const isHot=([a,b])=>hot.has(a)&&hot.has(b);
+document.getElementById('edges').innerHTML=E.map(e=>{const[a,b]=[N[e[0]],N[e[1]]];const mx=(a.x+b.x)/2;
+ return `<path d="M${a.x} ${a.y}C${mx} ${a.y} ${mx} ${b.y} ${b.x} ${b.y}" stroke="${isHot(e)?'#ff8a70':'#ffffff40'}" stroke-width="${isHot(e)?3.5:1.8}"/>`}).join('');
+document.getElementById('nodes').innerHTML=N.map((n,i)=>{const r=n.c===3?26:n.c===0?13:15;
+ return `<ellipse cx="${n.x+3}" cy="${n.y+r*.9}" rx="${r*.9}" ry="${r*.25}" fill="#00000030"/><circle cx="${n.x}" cy="${n.y}" r="${r}" fill="url(#${hot.has(i)?'c':'g'})" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.5"/>`}).join('');
+
+/* routing */
+const pages=['home','research','publications','talks','awards','cv'];
+const route=()=>{const h=location.hash.slice(1);const p=pages.includes(h)?h:'home';
+ pages.forEach(x=>document.getElementById('p-'+x).classList.toggle('on',x===p));
+ document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+p)&&a.setAttribute('aria-current','page'));
+ if(h)window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
